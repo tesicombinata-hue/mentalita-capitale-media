@@ -1,0 +1,22 @@
+{
+ "durata": 19.5,
+ "nomi": ["MOTIVATION", "EGO", "OBSESSION", "DISCIPLINE"],
+ "tempi": {"ff0": 4.6, "g10": 7.0, "g30": 9.8, "g60": 12.6, "g90": 14.2, "sveglio": 15.0, "zoomout": 16.9, "domanda_t": 17.4, "loop": 18.5},
+ "testi": [
+  ["5:00 AM.|Same alarm. 4 people.", 0.0, 2.3],
+  ["Day 1 is easy.", 2.4, 4.5],
+  ["Day 10.|Motivation is gone.", 7.0, 9.5],
+  ["Day 30.|Still posting. Still in bed.", 9.8, 12.4],
+  ["Day 60.|Obsession burns out.", 12.6, 14.1],
+  ["Day 90.|He wakes up before it.", 14.3, 17.2]
+ ],
+ "fumetti": [
+  [0, "LET'S GO!!", 0.6, 2.0],
+  [2, "WHAT ALARM? I NEVER SLEPT.", 0.9, 2.6],
+  [1, "RISE & GRIND", 2.2, 3.8],
+  [0, "5 MORE MINUTES", 5.3, 6.6],
+  [2, "JUST ONE MORE HOUR", 11.0, 12.3]
+ ],
+ "domanda": "Which room is yours?",
+ "domanda2": "Be honest."
+}

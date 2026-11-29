@@ -9,6 +9,32 @@ Come si fa, per ogni Reel:
 
 ---
 
+## NUOVO 29/11 – "5:00 AM. Same alarm. 4 people." (19,5 s, 4 camere, finale in loop)
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_5am.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_5am_copertina.jpg
+Audio: lo-fi / chill che parte subito (la sveglia del video si sente sopra), volume del brano al 60-70%.
+
+```
+5:00 AM. Same alarm. 4 people. ⏰
+
+Motivation lasted 9 days.
+Ego never left the bed (47K likes though).
+Obsession never slept, until he crashed.
+Discipline stopped needing the alarm.
+
+Which room is yours? Be honest 👇
+Send this to the friend who hits snooze.
+
+#5amclub #discipline #mindset #morningroutine #stickfigure
+```
+
+Primo commento (da fissare in alto):
+```
+Room 1 or room 4. There is no in between. 👀
+```
+
+---
+
 ## NUOVO 28/11 – "One hit a day." (19,2 s, metafora della costanza; v3: il protagonista stende quello del "LUCKY")
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-28/en/reel_roccia.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-28/en/reel_roccia_copertina.jpg

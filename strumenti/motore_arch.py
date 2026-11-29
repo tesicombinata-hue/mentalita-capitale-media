@@ -75,6 +75,8 @@ def face(d, v, c, r, kind, col=WHITE, dark=(0, 0, 0)):
         eye(lx); eye(rx); d.ellipse([X - R * 0.14, my - R * 0.12, X + R * 0.14, my + R * 0.22], fill=dark)
     elif kind == "ko":
         eye(lx, x_=True); eye(rx, x_=True); d.ellipse([X - R * 0.12, my - R * 0.05, X + R * 0.12, my + R * 0.18], fill=dark)
+    elif kind == "sleep":
+        eye(lx, closed=True); eye(rx, closed=True); d.ellipse([X - R * 0.1, my - R * 0.06, X + R * 0.1, my + R * 0.14], fill=dark)
     elif kind == "focus":
         eye(lx, half=True); eye(rx, half=True); d.line([(X - R * 0.22, my), (X + R * 0.22, my)], fill=dark, width=lw)
 
