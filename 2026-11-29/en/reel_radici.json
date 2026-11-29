@@ -1,0 +1,19 @@
+{
+ "durata": 15.8,
+ "tempi": {"giu": 3.3, "su": 6.6, "tempesta": 7.0, "fulmine1": 7.9, "fulmine2": 8.8, "sereno": 9.8, "cresce": 10.2, "cammina": 12.0, "seme": 12.9, "pianta": 14.0, "domanda_t": 13.6},
+ "radici": ["PRACTICE", "FAILURES", "PROJECTS", "REPS", "FEEDBACK"],
+ "testi": [
+  ["Degree vs Skills.|Same day. Two seeds.", 0.0, 1.8],
+  ["One grows fast.|One grows... nothing?", 1.9, 3.3],
+  ["What nobody sees.", 3.4, 6.5],
+  ["Then the market changed.", 7.0, 9.6],
+  ["Roots don't show.|Until they do.", 10.2, 12.6]
+ ],
+ "fumetti": [
+  ["d", "HA HA. NOTHING?", 2.0, 3.2],
+  ["d", "NO NO NO NO", 8.2, 8.9],
+  ["s", "START TODAY.", 12.9, 13.9]
+ ],
+ "domanda": "Degree or skills?",
+ "domanda2": "Pick one. Defend it."
+}
