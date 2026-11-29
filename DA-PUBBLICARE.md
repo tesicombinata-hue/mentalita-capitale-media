@@ -9,7 +9,7 @@ Come si fa, per ogni Reel:
 
 ---
 
-## NUOVO 29/11 – "Your plan vs God's plan" (12,8 s, la porta che si chiude e il portale)
+## NUOVO 29/11 – "Your plan vs God's plan" v2 (13,7 s, omino articolato, oro nella casa del suo piano)
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_piano.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_piano_copertina.jpg
 Audio: piano emotivo / cinematico che si apre (tipo "epic emotional"), volume del brano al 70-80%.

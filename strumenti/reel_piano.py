@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 import motore_mc as mc
 import motore_arch as A
+import motore_omino as M
 from motore_arch import W, H, WHITE, ease, lin, keys
 
 C = json.load(open(sys.argv[1])); OUT = sys.argv[2]
@@ -22,6 +23,8 @@ WW, WH = 2000, 4300
 OX = 250
 LEDGE = 900; FLOOR = 3300
 STAIR0, STAIR1 = (OX + 330, 1500), (OX + 760, LEDGE)
+NST = 10; RUN = (STAIR1[0] - STAIR0[0]) / NST; RISE = (STAIR0[1] - STAIR1[1]) / NST
+SC = 0.66                                # scala dell'omino
 DOOR_X = OX + 1000                       # bordo sinistro della porta
 GATE = (OX + 150, 2000, OX + 1050, FLOOR)
 GOLD = (255, 200, 110)
@@ -59,12 +62,14 @@ def make_bg():
         x = rg.uniform(0, WW); y = rg.uniform(FLOOR + 20, WH); r = rg.uniform(4, 12)
         d.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=(34, 28, 24))
     # scala
-    n = 14
-    for k in range(n):
-        x0 = STAIR0[0] + (STAIR1[0] - STAIR0[0]) * k / n; y0 = STAIR0[1] + (STAIR1[1] - STAIR0[1]) * k / n
-        x1 = STAIR0[0] + (STAIR1[0] - STAIR0[0]) * (k + 1) / n
-        d.rectangle([x0, y0 - (STAIR0[1] - STAIR1[1]) / n, x1 + 2, y0 + 16], fill=(70, 62, 60), outline=(110, 100, 96))
-    d.line([STAIR0, STAIR1], fill=(50, 44, 42), width=8)
+    d.polygon(jag(rg, [(0, STAIR0[1]), (STAIR0[0] + 10, STAIR0[1]), (STAIR0[0] - 30, STAIR0[1] + 160), (STAIR0[0] - 140, STAIR0[1] + 260), (0, STAIR0[1] + 300)], 12), fill=(32, 29, 32))
+    d.line([(0, STAIR0[1]), (STAIR0[0] + 10, STAIR0[1])], fill=(80, 74, 76), width=5)
+    for k in range(NST):                                                  # gradini (alzata + pedata)
+        x0 = STAIR0[0] + RUN * k; yt = STAIR0[1] - RISE * (k + 1)
+        d.polygon([(x0, yt), (x0 + RUN + 2, yt), (x0 + RUN + 2, yt + RISE + 2), (x0 - RUN * 0.6, yt + RISE + 30), (x0, yt + RISE)], fill=(58, 52, 50))
+        d.rectangle([x0, yt, x0 + RUN + 2, yt + RISE], fill=(74, 66, 62), outline=(112, 102, 96))
+        d.line([(x0, yt), (x0 + RUN + 2, yt)], fill=(140, 128, 118), width=3)
+    d.line([(STAIR0[0] - 10, STAIR0[1] + 30), (STAIR1[0] + 10, STAIR1[1] + 40)], fill=(40, 36, 34), width=10)
     # la casa del suo piano
     hx0, hx1, hy = OX + 940, OX + 1360, LEDGE
     d.rectangle([hx0, hy - 300, hx1, hy], fill=(66, 54, 48), outline=(100, 86, 76), width=3)
@@ -74,40 +79,82 @@ def make_bg():
 BG = make_bg()
 
 # ---------------------------------------------------------------- l'omino nel tempo
+DOOR_STAND = DOOR_X - 62
+HOLDS = [(STAIR0[0] - 75, STAIR0[1]), (STAIR0[0] - 28, STAIR0[1])] + \
+        [(STAIR0[0] + RUN * (j + 0.45), STAIR0[1] - RISE * (j + 1)) for j in range(NST)] + \
+        [(OX + 798, LEDGE), (OX + 852, LEDGE), (OX + 905, LEDGE), (DOOR_STAND, LEDGE)]
+CAD = (len(HOLDS) - 1 - 1.2) / C["tempi"]["porta"]
+
+def standing(x, facing, kind, arms=None, hands=None, lean=0.04, gy=LEDGE, s=SC, head_tilt=0.0):
+    hip = (x - facing * 12 * s, gy - M.LEG * 0.95 * s)
+    return M.build(hip, facing, s, lean, feet=((x + facing * 6 * s, gy), (x - facing * 24 * s, gy)), arms=arms, hands=hands, kind=kind, head_tilt=head_tilt)
+
+def sitting(x, kind, head_tilt=0.45, s=SC):
+    f = -1; hip = (x, FLOOR - 14 * s)
+    feet = ((x + f * 118 * s, FLOOR), (x + f * 100 * s, FLOOR))
+    P = M.build(hip, f, s, 0.32, feet=feet, kind=kind, head_tilt=head_tilt)
+    return M.build(hip, f, s, 0.32, feet=feet, hands=(M.add(P["knee_n"], (f * 6 * s, 4 * s)), M.add(P["knee_f"], (f * 4 * s, 6 * s))), kind=kind, head_tilt=head_tilt)
+
+def lying(x):
+    P = M.build((x, FLOOR - 200), -1, SC, 0.0, arms=((0.25, 0.2), (-0.15, 0.2)), kind="tired")
+    P = M.rotate_pose(P, -math.pi / 2)
+    return M.move_pose(P, (0, FLOOR - 12 * SC - P["hip"][1]))
+
+def falling(t, q):
+    s = SC; f = 1
+    hip = (0, 0)
+    arms = ((2.5 + 0.4 * math.sin(t * 22), 0.3), (2.2 + 0.4 * math.cos(t * 19), 0.4))
+    feet = ((f * 60 * s, 120 * s + 30 * s * math.sin(t * 17)), (-f * 40 * s, 140 * s))
+    P = M.build(hip, f, s, -0.2, feet=feet, arms=arms, kind="scared")
+    P = M.rotate_pose(P, -0.5 - 5.5 * q)
+    x = lin(q, 0, 1, STAIR1[0] - 40, OX + 650); y = LEDGE - 140 * s + (FLOOR - 140 * s - LEDGE) * q * q
+    return M.move_pose(P, (x, y))
+
 def man(t):
-    """(x, y, rot, kind, arms, legs, sit, k)"""
-    k = 0.6
-    if t < T["cima"]:
-        q = t / T["cima"]; x = STAIR0[0] + (STAIR1[0] - STAIR0[0]) * q; y = STAIR0[1] + (STAIR1[1] - STAIR0[1]) * q
-        sw = math.sin(t * 13)
-        return x, y - 6 * abs(sw), -6, "focus", (0.45 + 0.3 * sw, 0.45 - 0.3 * sw), 0.8 * sw, 0, k
+    """Posa dell'omino al tempo t."""
     if t < T["porta"]:
-        x = lin(t, T["cima"], T["porta"], STAIR1[0], DOOR_X - 70); sw = math.sin(t * 13)
-        return x, LEDGE, 0, "big", (0.3, 0.3), 0.7 * sw, 0, k
+        sx = 1.2 + CAD * t
+        kind = "focus" if sx < NST + 1 else "big"
+        lean = 0.26 if sx < NST + 1.5 else 0.1
+        return M.gait(HOLDS, sx, 1, SC, lean=lean, lift=46 if sx < NST + 1.5 else 22, kind=kind, arm_amp=0.6)
     if t < T["socchiude"]:
-        knock = max([0] + [max(0, 1 - abs(t - kt) / 0.12) for kt in (T["porta"] + 0.15, T["porta"] + 0.42, T["porta"] + 0.69)])
-        return DOOR_X - 70, LEDGE, 0, "neutral", (0.1, 0.42 + 0.12 * knock), 0, 0, k
+        knock = max([0] + [max(0, 1 - abs(t - kt) / 0.11) for kt in (T["porta"] + 0.15, T["porta"] + 0.42, T["porta"] + 0.69)])
+        hand = (DOOR_X - 6 - 22 * (1 - knock), LEDGE - 175)
+        base = standing(DOOR_STAND, 1, "neutral")
+        hf = M.add(base["hip"], (-8, 40))
+        return M.build(base["hip"], 1, SC, 0.06, feet=(base["foot_n"], base["foot_f"]), hands=(hand, hf), kind="neutral" if t < T["porta"] + 0.75 else "worried")
     if t < T["sbatte"]:
-        return DOOR_X - 70, LEDGE, 0, "big", (0.35, 0.35), 0, 0, k
+        q = ease((t - T["socchiude"]) / 0.3)
+        base = standing(DOOR_STAND, 1, "big")
+        return M.build(base["hip"], 1, SC, 0.06 + 0.12 * q, feet=(base["foot_n"], base["foot_f"]), arms=((0.3 + 0.5 * q, 0.6), (0.2 + 0.3 * q, 0.6)), kind="big")
     tf = T["sbatte"] + 0.25
     if t < tf:                                                            # spinto indietro dalla porta
         q = ease((t - T["sbatte"]) / 0.25)
-        return lin(q, 0, 1, DOOR_X - 70, STAIR1[0] - 20), LEDGE - 30 * math.sin(q * math.pi), -25 * q, "scared", (0.8, 0.8), 0, 0, k
-    if t < T["terra"]:                                                    # caduta
-        q = (t - tf) / (T["terra"] - tf)
-        x = lin(q, 0, 1, STAIR1[0] - 20, OX + 650); y = LEDGE + (FLOOR - LEDGE) * q * q
-        return x, y, -25 - 380 * q, "scared", (0.9, 0.9), 0.5 * math.sin(t * 20), 0, k
-    if t < T["seduto"]:
-        return OX + 650, FLOOR, -90, "tired", (0.1, 0.1), 0, 0, k
-    if t < T["porta_dio"]:
-        return OX + 650, FLOOR, 0, "tired", (0.1, 0.1), 0, 1.0, k
+        P = standing(DOOR_STAND, 1, "scared", arms=((1.6, 0.2), (1.3, 0.3)))
+        P = M.rotate_pose(P, -0.9 * q, pivot=P["foot_f"])
+        return M.move_pose(P, (-(DOOR_STAND - STAIR1[0] + 40) * q, -30 * math.sin(q * math.pi)))
+    if t < T["terra"]:
+        return falling(t, (t - tf) / (T["terra"] - tf))
+    x = OX + 650
+    if t < T["seduto"]: return lying(x)
+    if t < T["seduto"] + 0.4: return M.lerp_pose(lying(x), sitting(x, "tired"), ease((t - T["seduto"]) / 0.4))
+    if t < T["porta_dio"]: return sitting(x, "tired")
     if t < T["alzato"]:
-        return OX + 650, FLOOR, 0, "worried", (0.1, 0.1), 0, 1.0, k
+        k = ease((t - T["porta_dio"]) / 0.4); P = sitting(x, "worried", head_tilt=0.45 - 0.75 * k); return P
+    stand = standing(x, -1, "big", arms=((2.5, 0.15), (2.3, 0.15)), gy=FLOOR, head_tilt=-0.2)
     if t < T["cammina"]:
-        sit = 1 - ease((t - T["alzato"]) / 0.4); a = 0.85 * ease((t - T["alzato"] - 0.3) / 0.4)
-        return OX + 650, FLOOR, 0, "big", (a, a), 0, sit, k
-    q = ease((t - T["cammina"]) / 2.2)                                    # entra nel portale (si rimpicciolisce)
-    return OX + 650 - 50 * q, FLOOR - 70 * q, 0, "smile", (0.7 - 0.3 * q, 0.7 - 0.3 * q), 0.6 * math.sin(t * 9) * (q < 1), 0, k * (1 - 0.35 * q)
+        k = ease((t - T["alzato"]) / 0.5)
+        mid = standing(x, -1, "big", arms=((0.4, 0.4), (0.3, 0.4)), gy=FLOOR, head_tilt=-0.3)
+        if k < 1: return M.lerp_pose(sitting(x, "worried", head_tilt=-0.3), mid, k)
+        return M.lerp_pose(mid, stand, ease((t - T["alzato"] - 0.5) / 0.4))
+    q = ease((t - T["cammina"]) / 2.4)                                    # entra nel portale (si rimpicciolisce)
+    s = SC * (1 - 0.4 * q); yb = FLOOR - 80 * q
+    holds = [(x + 60 - i * 34 * s / SC, yb) for i in range(12)]
+    P = M.gait(holds, 1.5 + 2.6 * (t - T["cammina"]), -1, s, lean=0.05, lift=16, kind="smile", arm_amp=0.3)
+    return P
+
+def man_xy(t):
+    P = man(t); return P["hip"][0], P["hip"][1] + M.LEG * P["s"] * 0.95
 
 # ---------------------------------------------------------------- portale
 def gate_open(t): return ease((t - T["porta_dio"] - 0.5) / 1.1)
@@ -167,16 +214,48 @@ def gate_frame(d, lay, t):
         d.text((cx - mc.text_w(s, fnt) / 2, y0 - 220), s, font=fnt, fill=tuple(int(c * a) for c in (255, 214, 130)))
         ImageDraw.Draw(lay).text((cx - mc.text_w(s, fnt) / 2, y0 - 220), s, font=fnt, fill=tuple(int(c * a * 0.5) for c in GOLD))
 
+def treasure(d, ld, x0, yb, w, a, t, cup=False):
+    """Mucchio di monete d'oro (e una coppa) dentro la casa del suo piano."""
+    rg = random.Random(int(x0))
+    for row in range(5):
+        n = 7 - row
+        for k in range(n):
+            cx = x0 + w * (k + 0.5 + row * 0.5) / 7.5 + rg.uniform(-3, 3); cy = yb - 8 - row * 11
+            c = tuple(int(v * a) for v in (250, 200, 60)); e = tuple(int(v * a) for v in (190, 130, 30))
+            d.ellipse([cx - 11, cy - 6, cx + 11, cy + 6], fill=c, outline=e, width=2)
+    if cup:
+        cx = x0 + w * 0.5; cy = yb - 64; c = tuple(int(v * a) for v in (255, 215, 90))
+        d.chord([cx - 24, cy - 40, cx + 24, cy + 8], 0, 180, fill=c)
+        d.rectangle([cx - 5, cy - 16 + 24, cx + 5, cy + 18], fill=c); d.rectangle([cx - 16, cy + 16, cx + 16, cy + 22], fill=c)
+        for sd in (-1, 1): d.arc([cx + sd * 22 - 10, cy - 22, cx + sd * 22 + 10, cy - 4], 90 if sd > 0 else -90, 270 if sd > 0 else 90, fill=c, width=4)
+    ld.ellipse([x0 + w * 0.15, yb - 50, x0 + w * 0.85, yb + 6], fill=tuple(int(v * 0.18 * a) for v in GOLD))
+    for j in range(4):                                                    # riflessi sulle monete
+        r_ = random.Random(j + int(x0)); px = x0 + r_.uniform(10, w - 10); py = yb - r_.uniform(8, 50)
+        tw = max(0.0, math.sin(t * r_.uniform(4, 7) + j)); L = 9 * tw * a
+        if L > 1:
+            for dd in ((L, 0), (0, L)): d.line([(px - dd[0], py - dd[1]), (px + dd[0], py + dd[1])], fill=(255, 250, 220), width=2)
+
 # ---------------------------------------------------------------- scena
 def world(t):
     img = BG.copy(); d = ImageDraw.Draw(img)
     lay = Image.new("RGB", (WW, WH), (0, 0, 0)); ld = ImageDraw.Draw(lay)
     # casa: finestra accesa finché la porta non sbatte, cartello
     lit = 1.0 if t < T["sbatte"] else max(0.0, 1 - (t - T["sbatte"]) / 0.15)
-    wx0, wy0 = OX + 1180, LEDGE - 230
-    d.rectangle([wx0, wy0, wx0 + 110, wy0 + 100], fill=tuple(int(30 + (b - 30) * lit) for b in (255, 200, 110)), outline=(100, 86, 76), width=4)
-    if lit > 0: ld.rectangle([wx0, wy0, wx0 + 110, wy0 + 100], fill=tuple(int(c * 0.6 * lit) for c in GOLD))
-    d.line([(wx0 + 55, wy0), (wx0 + 55, wy0 + 100)], fill=(100, 86, 76), width=4)
+    wx0, wy0, ww_, wh_ = OX + 1170, LEDGE - 250, 150, 130
+    d.rectangle([wx0, wy0, wx0 + ww_, wy0 + wh_], fill=tuple(int(30 + (b - 30) * lit) for b in (110, 62, 30)))
+    if lit > 0:
+        ld.rectangle([wx0, wy0, wx0 + ww_, wy0 + wh_], fill=tuple(int(c * 0.12 * lit) for c in GOLD))
+        treasure(d, ld, wx0 + 8, wy0 + wh_, ww_ - 16, lit, t, cup=True)
+    d.rectangle([wx0, wy0, wx0 + ww_, wy0 + wh_], outline=(100, 86, 76), width=5)
+    d.line([(wx0 + ww_ / 2, wy0), (wx0 + ww_ / 2, wy0 + wh_)], fill=(100, 86, 76), width=4)
+    d.line([(wx0, wy0 + wh_ / 2), (wx0 + ww_, wy0 + wh_ / 2)], fill=(100, 86, 76), width=3)
+    if lit > 0:                                                           # scintille d'oro intorno alla casa
+        for j in range(9):
+            r_ = random.Random(j * 7); px = OX + 960 + r_.uniform(0, 420); py = LEDGE - 480 + r_.uniform(0, 260)
+            tw = max(0.0, math.sin(t * r_.uniform(3, 6) + j)) * lit; L = 12 * tw
+            if L > 1:
+                for dd in ((L, 0), (0, L)): d.line([(px - dd[0], py - dd[1]), (px + dd[0], py + dd[1])], fill=(255, 225, 140), width=3)
+                ld.ellipse([px - 10 * tw, py - 10 * tw, px + 10 * tw, py + 10 * tw], fill=(160, 120, 40))
     fnt = mc.font(40, mc.INTER); s = "YOUR PLAN"
     d.rounded_rectangle([DOOR_X - 40, LEDGE - 330, DOOR_X + 230, LEDGE - 270], radius=8, fill=(40, 34, 30), outline=(200, 160, 90), width=3)
     d.text((DOOR_X + 95 - mc.text_w(s, fnt) / 2, LEDGE - 324), s, font=fnt, fill=(255, 210, 130))
@@ -186,6 +265,7 @@ def world(t):
     dw = 140 * (1 - 0.35 * crack)
     if crack > 0:
         d.rectangle([DOOR_X, LEDGE - 250, DOOR_X + 140, LEDGE], fill=(255, 220, 150))
+        treasure(d, ld, DOOR_X + 4, LEDGE, 132, crack, t)
         ld.polygon([(DOOR_X + dw, LEDGE - 250), (DOOR_X + 140, LEDGE - 250), (DOOR_X - 60, LEDGE), (DOOR_X + dw, LEDGE)], fill=tuple(int(c * 0.5 * crack) for c in GOLD))
     d.rectangle([DOOR_X, LEDGE - 250, DOOR_X + dw, LEDGE], fill=(110, 72, 46), outline=(150, 110, 70), width=4)
     d.ellipse([DOOR_X + dw - 30, LEDGE - 130, DOOR_X + dw - 16, LEDGE - 116], fill=(220, 180, 90))
@@ -206,14 +286,13 @@ def world(t):
             d.ellipse([px - s_, py - s_, px + s_, py + s_], fill=(255, 220, 140)); ld.ellipse([px - s_, py - s_, px + s_, py + s_], fill=(200, 150, 60))
     gate_frame(d, lay, t)
     # l'omino (con scia durante la caduta)
-    x, y, rot, kind, arms, legs, sit, k = man(t)
+    P = man(t); x, y = man_xy(t)
     if T["sbatte"] + 0.25 < t < T["terra"]:
         for j, dt in enumerate((0.09, 0.06, 0.03)):
-            xx, yy, rr, *_ = man(t - dt); c = int(60 + 40 * j)
-            A.figure(d, V1, xx, yy, "scared", (c, c, c), rot=rr, arms=(0.9, 0.9), k=k)
+            c = int(50 + 35 * j); M.draw(d, man(t - dt), (c, c, c), edge=(c // 2, c // 2, c // 2))
     sil = ease((t - T["porta_dio"] - 0.6) / 0.6)                          # controluce davanti al portale
-    col = tuple(int(245 + (12 - 245) * sil) for _ in range(3))
-    A.figure(d, V1, x, y, kind, col, rot=rot, arms=arms, legs=legs, sit=sit, k=k)
+    col = tuple(int(245 + (14 - 245) * sil) for _ in range(3))
+    M.draw(d, P, col, edge=tuple(int(150 + (60 - 150) * sil) for _ in range(3)), glow=ld if sil < 0.5 else None)
     if T["terra"] <= t < T["terra"] + 0.6:                               # polvere dell'atterraggio
         q = (t - T["terra"]) / 0.6
         for j in range(12):
@@ -223,10 +302,14 @@ def world(t):
     return img, lay
 
 def camera(t):
-    x, y, *_ = man(t)
-    if t < T["cima"]: return (0.92 + 0.03 * t / T["cima"], OX + 760, 1140)            # campo largo: lui e il suo obiettivo
+    x, y = man_xy(t)
+    wide = (0.92, OX + 760, 1140)                                          # campo largo: lui e il suo obiettivo
+    follow = (1.22, min(x + 170, DOOR_X - 20), y - 250)                    # poi la camera lo segue sulla scala
+    if t < T["cima"]:
+        q = ease((t - 0.7) / 0.7); return tuple(p_ + (r_ - p_) * q for p_, r_ in zip(wide, follow))
     if t < T["sbatte"] + 0.25:
-        a = (0.95, OX + 760, 1140); b = (1.15, DOOR_X - 20, LEDGE - 60); q = ease((t - T["cima"]) / 0.6)
+        xc, yc = man_xy(T["cima"])
+        a = (1.22, min(xc + 170, DOOR_X - 20), yc - 250); b = (1.15, DOOR_X - 20, LEDGE - 60); q = ease((t - T["cima"]) / 0.6)
         return tuple(p + (r - p) * q for p, r in zip(a, b))
     if t < T["terra"] + 0.3:
         q = ease((t - T["sbatte"] - 0.25) / 0.35); a = (1.15, DOOR_X - 20, LEDGE - 60); b = (1.0, x + 80, min(y, FLOOR) - 120)
@@ -239,7 +322,7 @@ def to_screen(p, cam):
     z, cx, cy = cam; return ((p[0] - cx) * z + 540, (p[1] - cy) * z + 960)
 
 def frame(t):
-    cam = camera(t); z, cx, cy = cam
+    z, cx, cy = camera(t); cy = max(cy, 960 / z + 4); cam = (z, cx, cy)
     wimg, lay = world(t)
     aff = (1 / z, 0, cx - 540 / z, 0, 1 / z, cy - 960 / z)
     img = wimg.transform((W, H), Image.AFFINE, aff, resample=Image.BILINEAR, fillcolor=(0, 0, 0))
@@ -258,7 +341,7 @@ def frame(t):
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, grad); d = ImageDraw.Draw(img)
     for s_, a0, b0 in C["fumetti"]:
         if a0 <= t < b0:
-            x, y, *_ = man(t); P = to_screen((x, y - 290), cam)
+            hd = man(t)["head"]; P = to_screen((hd[0], hd[1] - 80), cam)
             al = ease((t - a0) / 0.08) * (1 - ease((t - b0 + 0.08) / 0.08))
             mc.bubble(d, min(max(P[0], 200), W - 200), P[1], s_, size=30, alpha=al)
     A.caption(d, C["testi"], t, DUR, y=170, size=62)
@@ -277,7 +360,9 @@ if __name__ == "__main__":
     if len(sys.argv) > 3:
         frame(float(sys.argv[3])).save(OUT); sys.exit()
     ev = [(0.0, mc.s_hum(DUR, 0.03))]
-    for k in range(int(T["cima"] / 0.16)): ev.append((k * 0.16, mc.s_tok(240, 0.05, 0.25)))
+    for n in range(2, len(HOLDS)):
+        tt = (n - 1.2) / CAD
+        if 0 <= tt < T["porta"] + 0.05: ev.append((tt, mc.s_tok(200 if n < NST + 2 else 260, 0.06, 0.3)))
     for s, a, b in C["testi"]: ev.append((a, mc.s_pop(0.2, 800)))
     for s, a, b in C["fumetti"]: ev.append((a, mc.s_pop(0.2, 650)))
     for kt in (0.15, 0.42, 0.69): ev.append((T["porta"] + kt, mc.s_thud(0.7, 160)))
