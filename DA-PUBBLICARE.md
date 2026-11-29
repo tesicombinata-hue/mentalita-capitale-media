@@ -9,16 +9,16 @@ Come si fa, per ogni Reel:
 
 ---
 
-## NUOVO 29/11 – "5:00 AM. Same alarm. 4 people." (19,5 s, 4 camere, finale in loop)
+## NUOVO 29/11 – "5:00 AM. Same alarm. 4 people." v2 (44 s: 4 camere, poi una storia per stanza, finale con i risultati, loop)
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_5am.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_5am_copertina.jpg
-Audio: lo-fi / chill che parte subito (la sveglia del video si sente sopra), volume del brano al 60-70%.
+Audio: lo-fi / chill che parte subito (le sveglie del video si sentono sopra), volume del brano al 60-70%.
 
 ```
 5:00 AM. Same alarm. 4 people. ⏰
 
 Motivation lasted 9 days.
-Ego never left the bed (47K likes though).
+Ego got up once. For the photo.
 Obsession never slept, until he crashed.
 Discipline stopped needing the alarm.
 
