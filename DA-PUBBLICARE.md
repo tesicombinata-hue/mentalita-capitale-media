@@ -9,6 +9,37 @@ Come si fa, per ogni Reel:
 
 ---
 
+## NUOVO 29/11 – "Your plan vs God's plan" (12,8 s, la porta che si chiude e il portale)
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_piano.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_piano_copertina.jpg
+Audio: piano emotivo / cinematico che si apre (tipo "epic emotional"), volume del brano al 70-80%.
+
+```
+Your plan vs God's plan 🙏
+
+He ran up every step.
+He knocked on that door for years.
+It slammed shut.
+
+He thought it was over.
+It was a redirect.
+
+The job you didn't get. The door that closed.
+Sometimes a no is protection.
+
+Has a closed door ever saved you? Tell your story 👇
+Send this to someone whose door just closed.
+
+#godsplan #faith #trusttheprocess #mindset #stickfigure
+```
+
+Primo commento (da fissare in alto):
+```
+Mine was a job I begged for. Losing it was the best thing that ever happened to me. Yours? 👇
+```
+
+---
+
 ## NUOVO 29/11 – "Degree vs Skills" (15,8 s, radici: la tempesta AI sradica il "degree")
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_radici.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_radici_copertina.jpg

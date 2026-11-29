@@ -1,0 +1,17 @@
+{
+ "durata": 12.8,
+ "tempi": {"cima": 2.2, "porta": 2.5, "socchiude": 3.4, "sbatte": 3.8, "terra": 5.4, "seduto": 6.2, "porta_dio": 7.2, "alzato": 8.0, "cammina": 9.0, "zoom": 8.6, "domanda_t": 10.8},
+ "testi": [
+  ["Your plan.", 0.0, 2.4],
+  ["So close.", 2.5, 3.75],
+  ["Then the door closed.", 3.85, 5.6],
+  ["He thought it was over.", 6.2, 7.15],
+  ["It wasn't a no.|It was a redirect.", 7.6, 10.7]
+ ],
+ "fumetti": [
+  ["ALMOST THERE!", 0.9, 2.1],
+  ["PLEASE...", 2.9, 3.35]
+ ],
+ "domanda": ["Has a closed door", "ever saved you?"],
+ "domanda2": "Tell your story below."
+}
