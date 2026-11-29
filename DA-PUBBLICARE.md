@@ -9,7 +9,7 @@ Come si fa, per ogni Reel:
 
 ---
 
-## NUOVO 29/11 – "5:00 AM. Same alarm. 4 people." v2 (44 s: 4 camere, poi una storia per stanza, finale con i risultati, loop)
+## NUOVO 29/11 – "5:00 AM. Same alarm. 4 people." v3 (47 s: 4 camere, ritorno alle 4 camere tra una storia e l'altra, poi una storia per stanza, finale con i risultati, loop)
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_5am.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_5am_copertina.jpg
 Audio: lo-fi / chill che parte subito (le sveglie del video si sentono sopra), volume del brano al 60-70%.

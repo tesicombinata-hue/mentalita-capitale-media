@@ -474,6 +474,7 @@ def camera(t):
     tl = [(0, 1.06, 540, 1080), (0.6, 1.0, 540, 1080), (T["M"] - 0.6, 1.0, 540, 1080)]
     for i in range(4):
         tl.append((START[i], ZR, *CENT[i])); tl.append((START[i] + LEN[i], ZR, *CENT[i]))
+        if i < 3: tl += [(START[i] + LEN[i] + 0.6, 1.0, 540, 1080), (START[i + 1] - 0.6, 1.0, 540, 1080)]   # di nuovo le 4 camere
     tl += [(T["F"], 1.0, 540, 1080), (DUR, 1.02, 540, 1080)]
     return tuple(keys(t, [(r[0], r[i + 1]) for r in tl]) for i in range(3))
 
@@ -516,8 +517,12 @@ def frame(t):
     return img
 
 def beeps(t0, t1, ev, v=0.2):
+    """Sveglia discreta: bip doppio morbido, volume basso."""
     k = 0
-    while t0 + k * 0.12 < t1: ev.append((t0 + k * 0.12, mc.s_chime(v, 1900))); k += 1
+    while t0 + k * 0.5 < t1:
+        for dt in (0.0, 0.13):
+            if t0 + k * 0.5 + dt < t1: ev.append((t0 + k * 0.5 + dt, mc.s_chime(v * 0.3, 1050)))
+        k += 1
 
 if __name__ == "__main__":
     if len(sys.argv) > 3:
@@ -529,6 +534,7 @@ if __name__ == "__main__":
     for f in C["fumetti"]: ev.append((f[2], mc.s_pop(0.2, 650)))
     for i in range(4):
         ev.append((START[i] - 0.6, mc.s_whoosh(0.6, 0.35)))
+        if i < 3: ev.append((START[i] + LEN[i], mc.s_whoosh(0.6, 0.3, False)))
         for c in CUTS[i]: ev.append((START[i] + c - 0.1, mc.s_whoosh(0.25, 0.2, False)))
     beeps(M, M + 0.4, ev); beeps(M + 2.6, M + 3.0, ev); beeps(M + 4.6, M + 5.0, ev); beeps(M + 5.8, M + 6.1, ev); beeps(M + 6.4, M + 7.05, ev)
     ev += [(M + 0.45, mc.s_whoosh(0.3, 0.3)), (M + 5.0, mc.s_thud(0.5, 120)), (M + 6.1, mc.s_thud(0.7, 110)),
