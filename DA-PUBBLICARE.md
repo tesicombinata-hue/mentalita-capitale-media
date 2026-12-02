@@ -41,6 +41,34 @@ Primo commento (da fissare in alto):
 The best investment he ever explained wasn't a stock. It was a habit. Rest in peace. 🕊️
 ```
 
+### 2bis – "Chains of habit" v2 (15 s, omini articolati, catene e portale OPPORTUNITY) – sostituisce la n. 2
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene2.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene2_copertina.jpg
+Audio: piano emotivo / cinematico che si apre quando compare il portale. Volume del brano al 70-80%.
+
+```
+Warren Buffett (1930–2026) 🕊️
+
+"The chains of habit are too light to be felt until they're too heavy to be broken."
+
+Same 10 years. Same tiny habits.
+One broke every link the day it showed up.
+One let them pile up.
+
+Then the door opened.
+
+Break them while they're light.
+Which one are you? 👇
+
+Quote: Warren Buffett, lecture at the University of Florida (1998).
+
+#warrenbuffett #habits #discipline #mindset #stickfigure
+```
+Primo commento (da fissare in alto):
+```
+Which link would you break first: snooze, scroll or "just one"? 👇
+```
+
 ### 2 – "The chains of habit" (17 s, animazione sulla frase di Buffett del 1998) – orario consigliato 18:30
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene_copertina.jpg
