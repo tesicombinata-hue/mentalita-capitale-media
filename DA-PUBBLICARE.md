@@ -41,9 +41,9 @@ Primo commento (da fissare in alto):
 The best investment he ever explained wasn't a stock. It was a habit. Rest in peace. 🕊️
 ```
 
-### 2bis – "Chains of habit" v2 (15 s, omini articolati, catene e portale OPPORTUNITY) – sostituisce la n. 2
-Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene2.mp4
-Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene2_copertina.jpg
+### 2bis – "Chains of habit" v3 (14,4 s: corrono, le manette arrivano da dietro, il blu le fa esplodere, il bianco rallenta fino a fermarsi lontano dalla porta) – sostituisce la n. 2 e la v2
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene3.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene3_copertina.jpg
 Audio: piano emotivo / cinematico che si apre quando compare il portale. Volume del brano al 70-80%.
 
 ```

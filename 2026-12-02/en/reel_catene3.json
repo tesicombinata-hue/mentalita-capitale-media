@@ -1,0 +1,11 @@
+{
+ "durata": 14.4,
+ "tempi": {"porta": 9.0, "dentro": 9.55, "chiuso": 12.0, "fine": 12.2, "domanda": 12.6},
+ "anelli": [[0.5, "SNOOZE"], [1.5, "LATER"], [2.4, "JUST ONE"], [3.3, "SCROLL"], [4.2, "SKIP"],
+            [5.1, "TOMORROW"], [6.0, "EXCUSES"], [6.9, "ONE MORE EPISODE"], [7.8, "NOT TODAY"]],
+ "intestazione": "WARREN BUFFETT, 1930-2026",
+ "frase": "\"The chains of habit are too light to be felt|until they're too heavy to be broken.\"",
+ "porta_testo": "OPPORTUNITY",
+ "finale": "Break them while they're light.",
+ "domanda": "Which one are you?"
+}
