@@ -1,0 +1,108 @@
+{
+ "durata": 21.0,
+ "t_giorno1": 1.0,
+ "durata_giorno": 0.6,
+ "fine0": 19.0,
+ "domanda_t": 19.3,
+ "nomi": [
+  "MOTIVATION",
+  "EGO",
+  "OBSESSION",
+  "DISCIPLINE"
+ ],
+ "testi": [
+  [
+   "Same bonus. December.|Who's still standing?",
+   0.0,
+   3.4
+  ],
+  [
+   "Ego:|gifts to impress.",
+   3.5,
+   6.8
+  ],
+  [
+   "Motivation:|\"This year I save it.\"",
+   6.9,
+   8.9
+  ],
+  [
+   "Then the sales came.",
+   9.0,
+   11.9
+  ],
+  [
+   "Obsession:|never spends a cent.|Not even on the 25th.",
+   12.0,
+   15.4
+  ],
+  [
+   "Discipline:|saved first.|Spent the rest on people.",
+   15.5,
+   18.9
+  ],
+  [
+   "One kept every cent.|One kept his people.",
+   19.0,
+   21.0
+  ]
+ ],
+ "domanda": "Team Obsession or Team Discipline?",
+ "fumetti": [
+  [
+   3,
+   "SAVE FIRST",
+   1.1,
+   2.4
+  ],
+  [
+   1,
+   "GIFTS FOR EVERYONE!",
+   1.6,
+   3.2
+  ],
+  [
+   1,
+   "LOOK WHAT I GOT YOU",
+   3.6,
+   5.0
+  ],
+  [
+   0,
+   "THIS YEAR I SAVE IT",
+   7.1,
+   8.6
+  ],
+  [
+   0,
+   "SALE -70%!",
+   9.1,
+   10.0
+  ],
+  [
+   0,
+   "I DESERVE IT",
+   10.1,
+   11.1
+  ],
+  [
+   2,
+   "NO GIFTS. NO DINNER.",
+   12.4,
+   14.4
+  ],
+  [
+   3,
+   "DINNER WITH MOM",
+   14.6,
+   16.4
+  ],
+  [
+   2,
+   "MERRY... NOTHING",
+   16.6,
+   18.4
+  ]
+ ],
+ "invito": "Send this to the one who already spent theirs."
+}

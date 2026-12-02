@@ -9,6 +9,85 @@ Come si fa, per ogni Reel:
 
 ---
 
+## NUOVO 3/12 (giovedì) – 3 Reel in inglese: 12:30 · 16:30 · 20:30
+Almeno 4 ore tra uno e l'altro (i Reel usciti a meno di 2-3 ore dal precedente non sono stati distribuiti: "3 builders" 6 views; da verificare con "God's plan"). Copertina personalizzata dal file `_copertina.jpg`.
+
+### 12:30 – "30 days. Same goal." (20,4 s, torri di mattoni sopra la lava) – sfrutta + T20 (lato sola mentalità)
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-03/en/reel_torri.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-03/en/reel_torri_copertina.jpg
+Audio: teso e ritmato (percussioni, tipo "epic tension"), che si apre sul finale. Volume del brano al 70-80%.
+
+```
+30 days. Same goal. Who's still standing? 🧱
+
+Motivation built fast. Then stopped.
+Ego built it to be seen. Hollow bricks.
+Obsession never took a day off and built the tallest tower.
+Discipline took a rest day on day 15.
+
+The tallest tower fell.
+The steady one didn't.
+
+Rest day: weak or smart? Defend your answer 👇
+Send this to the one who never takes a day off.
+
+#discipline #consistency #mindset #selfimprovement #stickfigure
+```
+Primo commento (da fissare in alto):
+```
+Rest days are part of the work. Change my mind. 👇
+```
+
+### 16:30 – "Same bonus. December." (21 s, colonne di monete sopra i coccodrilli, la neve) – replica del vincente Same paycheck + T20 (lato soldi come scenario)
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-03/en/reel_bonus.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-03/en/reel_bonus_copertina.jpg
+Audio: stesso tipo di Same paycheck: teso e ritmato, che si apre in qualcosa di emozionante sul finale. Volume del brano al 70-80%.
+
+```
+Same bonus. December. Who's still standing? 🎄
+
+Ego spent it on gifts to impress. Gone by the 9th.
+Motivation said "this year I save it." Then the sales came.
+Obsession never spent a cent. Not even on the 25th.
+Discipline saved first, then spent the rest on people.
+
+One kept every cent.
+One kept his people.
+
+Team Obsession or Team Discipline? 👇
+Send this to the one who already spent theirs.
+
+#mindset #discipline #moneymindset #christmas #stickfigure
+```
+Primo commento (da fissare in alto):
+```
+Saving every cent and eating alone on the 25th is not winning. Fight me. 👇
+```
+
+### 20:30 – "5:00 AM" versione corta (19,6 s) – test T21: stesso Reel del 29/11, senza la griglia finale dei risultati
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-03/en/reel_5am_corto.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-03/en/reel_5am_corto_copertina.jpg
+Audio: lo-fi / chill che parte subito (le sveglie si sentono sopra), volume del brano al 60-70%. Un brano diverso da quello del 29/11.
+
+```
+5:00 AM. Same alarm. 4 people. ⏰
+
+Motivation lasted 10 days.
+Ego got up once. For the photo.
+Obsession never slept. Until day 60.
+Discipline stopped needing the alarm.
+
+Which room is yours? Be honest 👇
+
+#5amclub #discipline #mindset #morningroutine #stickfigure
+```
+Primo commento (da fissare in alto):
+```
+Room 4 took 90 days. Room 2 took 1 photo. 👀
+```
+
+---
+
 ## NUOVO 29/11 – "Your plan vs God's plan" v2 (13,7 s, omino articolato, oro nella casa del suo piano)
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_piano.mp4
 Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-11-29/en/reel_piano_copertina.jpg

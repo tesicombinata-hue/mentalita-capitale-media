@@ -1,0 +1,108 @@
+{
+ "durata": 20.4,
+ "t_giorno1": 1.0,
+ "durata_giorno": 0.6,
+ "fine0": 18.4,
+ "domanda_t": 18.7,
+ "nomi": [
+  "MOTIVATION",
+  "EGO",
+  "OBSESSION",
+  "DISCIPLINE"
+ ],
+ "cadute": {
+  "0": 11,
+  "1": 13,
+  "2": 24
+ },
+ "giorno_riposo": 15,
+ "testi": [
+  [
+   "30 days. Same goal.|Who's still standing?",
+   0.0,
+   3.0
+  ],
+  [
+   "Motivation:|loud start. Quiet stop.",
+   3.1,
+   6.9
+  ],
+  [
+   "Ego:|built it to be seen.",
+   7.0,
+   9.3
+  ],
+  [
+   "Discipline:|took a REST day?!",
+   9.4,
+   11.4
+  ],
+  [
+   "Obsession:|never stopped.|Not even once.",
+   11.5,
+   15.4
+  ],
+  [
+   "Discipline:|one brick a day.",
+   15.5,
+   18.3
+  ],
+  [
+   "The tallest tower fell.|The steady one didn't.",
+   18.4,
+   20.4
+  ]
+ ],
+ "domanda": "Rest day: weak or smart?",
+ "invito": "Send this to the one who never takes a day off.",
+ "fumetti": [
+  [
+   0,
+   "NEW ME!",
+   1.2,
+   2.6
+  ],
+  [
+   1,
+   "LOOK AT MINE!",
+   1.7,
+   3.0
+  ],
+  [
+   0,
+   "TOMORROW.",
+   4.9,
+   6.0
+  ],
+  [
+   1,
+   "FOR THE GRAM",
+   6.4,
+   7.6
+  ],
+  [
+   3,
+   "REST DAY",
+   9.45,
+   10.3
+  ],
+  [
+   2,
+   "REST IS FOR THE WEAK",
+   10.1,
+   11.4
+  ],
+  [
+   2,
+   "I CAN'T STOP",
+   12.9,
+   14.2
+  ],
+  [
+   3,
+   "BRICK 32",
+   17.2,
+   18.3
+  ]
+ ]
+}
