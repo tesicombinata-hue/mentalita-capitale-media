@@ -1,0 +1,32 @@
+{
+ "durata": 19.2,
+ "t_giorno1": 1.0,
+ "durata_giorno": 1.4,
+ "settimane": 12,
+ "fine0": 16.5,
+ "domanda_t": 16.9,
+ "nomi": ["MOTIVATION", "OVERTHINKER", "EGO", "DISCIPLINE"],
+ "cadute": {"0": 3, "1": 6, "2": 11},
+ "testi": [
+  ["4 friends. 1 group chat.|\"Gym starts Monday.\"", 0.0, 3.0],
+  ["Motivation:|went hard. Once.", 3.1, 5.6],
+  ["Overthinker:|still picking the perfect program.", 5.7, 8.6],
+  ["Ego:|only lifts when the chat is watching.", 8.7, 11.9],
+  ["Then the chat went quiet.", 12.0, 16.4],
+  ["12 Mondays later.|One still shows up.", 16.5, 19.2]
+ ],
+ "domanda": "Who's in your group chat?",
+ "invito": "Send this to the group chat.",
+ "fumetti": [
+  [0, "LET'S GOOO", 1.0, 2.2],
+  [1, "WHICH PROGRAM IS BEST?", 1.4, 3.0],
+  [2, "I'LL OUTLAST ALL OF YOU", 2.3, 3.7],
+  [0, "NEXT MONDAY.", 2.9, 3.7],
+  [3, "SEE YOU MONDAY", 4.0, 5.3],
+  [1, "MONDAY. FOR REAL.", 6.0, 7.6],
+  [2, "POSTED. 40 LIKES.", 9.0, 10.4],
+  [2, "...ANYONE?", 12.9, 14.6],
+  [3, "MONDAY 12", 15.6, 16.4]
+ ],
+ "fumetti_acqua": [[0, "NEXT MONDAY. FOR REAL.", 17.6, 19.2]]
+}

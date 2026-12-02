@@ -1,0 +1,22 @@
+{
+ "durata": 17.0,
+ "inizio": 0.05,
+ "ogni": 0.45,
+ "fermo_t": 11.5,
+ "seduto_t": 13.0,
+ "frase_t": 14.5,
+ "domanda_t": 15.3,
+ "intestazione": "WARREN BUFFETT, 1930-2026",
+ "nomi": ["TOMORROW", "TODAY"],
+ "testi": [
+  ["Two classmates. Age 20.|Which one is stuck at 40?", 0.0, 3.4],
+  ["Every day, one tiny habit.|Too light to feel.", 3.5, 7.4],
+  ["Year after year.|The same tiny choices.", 7.5, 11.4],
+  ["At 40, he tried to move.", 11.5, 14.4]
+ ],
+ "anelli_sx": ["SNOOZE", "LATER", "JUST ONE", "SKIP", "TOMORROW", "SCROLL", "ONE MORE EPISODE"],
+ "anelli_dx": ["READ", "SHOW UP", "SAVE", "LEARN", "TRAIN", "ONE MORE PAGE"],
+ "frase": "\"The chains of habit are too light|to be felt until they are|too heavy to be broken.\"",
+ "firma": "Warren Buffett, 1998",
+ "domanda": "Which chain are you building?"
+}

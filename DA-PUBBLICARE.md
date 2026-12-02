@@ -9,7 +9,68 @@ Come si fa, per ogni Reel:
 
 ---
 
-## NUOVO 3/12 (giovedì) – 3 Reel in inglese: 12:30 · 16:30 · 20:30
+## NUOVO 2/12 (mercoledì) – Buffett + gruppo palestra (decisione del titolare del 2/12)
+Warren Buffett è morto l'1/12 a 96 anni (ABC News, CBC, Fox Business). Almeno 4 ore tra un Reel e l'altro. Copertina personalizzata dal file `_copertina.jpg`.
+I 3 Reel del 3/12 qui sotto (torri, bonus, 5:00 AM corto) restano in attesa: non pubblicarli.
+
+### 1 – Clip del discorso di Buffett (University of Florida, 1998): in attesa della clip dal titolare
+
+### 2 – "The chains of habit" (17 s, animazione sulla frase di Buffett del 1998) – orario consigliato 18:30
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene_copertina.jpg
+Audio: piano emotivo che si apre in modo luminoso sul finale (tributo, non triste). Volume del brano al 70-80%.
+
+```
+Warren Buffett (1930–2026) told students this in 1998:
+
+"The chains of habit are too light to be felt until they are too heavy to be broken."
+
+Two classmates. Same age. Same chances.
+One added a tiny "later" every day.
+One added a tiny "today".
+
+20 years later, one can't move. One keeps climbing.
+
+Which chain are you building? 👇
+Send this to the classmate you'd bet on.
+
+Source: Warren Buffett, lecture at the University of Florida, October 15, 1998.
+
+#warrenbuffett #habits #discipline #mindset #stickfigure
+```
+Primo commento (da fissare in alto):
+```
+The scary part: none of those links felt heavy on day 1. Which one is yours? 👇
+```
+
+### 3 – "4 friends. 1 group chat. Gym starts Monday." (19,2 s, meccanica di Same paycheck) – orario consigliato domani 12:30 (o stasera 22:30)
+Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_gruppo.mp4
+Copertina: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_gruppo_copertina.jpg
+Audio: phonk / gym hype che parte subito, si spegne quando la chat tace, si riapre sul finale. Volume del brano al 70-80%.
+
+```
+4 friends. 1 group chat. "Gym starts Monday." 🏋️
+
+Motivation went hard. Once.
+Overthinker is still picking the perfect program.
+Ego only lifted when the chat was watching.
+Discipline just kept showing up.
+
+12 Mondays later, one is still there.
+
+Who's in your group chat? Tag them 👇
+Send this to the group chat.
+
+#gym #discipline #mindset #gymmotivation #stickfigure
+```
+Primo commento (da fissare in alto):
+```
+Ego lasted 10 Mondays out of pure spite. Respect? 😭
+```
+
+---
+
+## IN ATTESA (non pubblicare) – 3 Reel in inglese preparati per il 3/12: torri, bonus, 5:00 AM corto
 Almeno 4 ore tra uno e l'altro (i Reel usciti a meno di 2-3 ore dal precedente non sono stati distribuiti: "3 builders" 6 views; da verificare con "God's plan"). Copertina personalizzata dal file `_copertina.jpg`.
 
 ### 12:30 – "30 days. Same goal." (20,4 s, torri di mattoni sopra la lava) – sfrutta + T20 (lato sola mentalità)
