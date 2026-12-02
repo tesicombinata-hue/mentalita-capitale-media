@@ -1,0 +1,77 @@
+{
+ "durata": 16.7,
+ "crop": [
+  0,
+  542,
+  1080,
+  822
+ ],
+ "y_video": 480,
+ "intestazione": "WARREN BUFFETT 1930-2026",
+ "frase": "The richest lesson he gave|wasn't about money.",
+ "fonte": "Terry College of Business, University of Georgia, 2001",
+ "domanda_t": 15.3,
+ "domanda": "Which chain are you building?",
+ "sottotitoli": [
+  [
+   0.0,
+   2.5,
+   "But someone once said"
+  ],
+  [
+   2.5,
+   3.6,
+   "the chains of habit"
+  ],
+  [
+   3.6,
+   5.8,
+   "are too light to be felt"
+  ],
+  [
+   5.8,
+   6.6,
+   "until they're too heavy"
+  ],
+  [
+   6.6,
+   7.4,
+   "to be broken."
+  ],
+  [
+   7.4,
+   9.0,
+   "I see people with habit patterns"
+  ],
+  [
+   9.0,
+   10.2,
+   "that are self-destructive"
+  ],
+  [
+   10.2,
+   12.2,
+   "when they're 50 or 60,"
+  ],
+  [
+   12.2,
+   13.3,
+   "and they really can't"
+  ],
+  [
+   13.3,
+   13.8,
+   "change them."
+  ],
+  [
+   13.8,
+   15.3,
+   "They're imprisoned by that."
+  ],
+  [
+   15.3,
+   16.7,
+   "But you're not imprisoned by anything."
+  ]
+ ]
+}

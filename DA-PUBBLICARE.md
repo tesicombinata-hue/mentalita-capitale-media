@@ -13,7 +13,33 @@ Come si fa, per ogni Reel:
 Warren Buffett è morto l'1/12 a 96 anni (ABC News, CBC, Fox Business). Almeno 4 ore tra un Reel e l'altro. Copertina personalizzata dal file `_copertina.jpg`.
 I 3 Reel del 3/12 qui sotto (torri, bonus, 5:00 AM corto) restano in attesa: non pubblicarli.
 
-### 1 – Clip del discorso di Buffett (University of Florida, 1998): in attesa della clip dal titolare
+### 1 – Clip di Buffett (Terry College, University of Georgia, 2001) con sottotitoli dinamici – da pubblicare per primo, appena possibile
+Due versioni: scegline una.
+- Corta, 16,7 s (rispetta il limite di 10-15 s per le clip di LEGALE.md, quasi): https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_buffett_clip_corto.mp4 · copertina https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_buffett_clip_corto_copertina.jpg
+- Intera, 31,7 s (con l'aneddoto delle lezioni di golf): https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_buffett_clip.mp4 · copertina https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_buffett_clip_copertina.jpg
+Audio: la voce di Buffett resta. Musica: piano lento ed emotivo, volume del brano al 15-20% (sotto la voce).
+
+```
+Warren Buffett (1930–2026) 🕊️
+
+In 2001 he spoke to a room of business students.
+He didn't talk about stocks. He talked about habits.
+
+"The chains of habit are too light to be felt until they're too heavy to be broken."
+
+At 50 or 60, they're a prison.
+At your age, they're a choice.
+
+Which chain are you building? 👇
+
+Clip: Warren Buffett at the Terry College of Business, University of Georgia (2001).
+
+#warrenbuffett #habits #mindset #discipline #ripwarrenbuffett
+```
+Primo commento (da fissare in alto):
+```
+The best investment he ever explained wasn't a stock. It was a habit. Rest in peace. 🕊️
+```
 
 ### 2 – "The chains of habit" (17 s, animazione sulla frase di Buffett del 1998) – orario consigliato 18:30
 Video: https://raw.githubusercontent.com/tesicombinata-hue/mentalita-capitale-media/media/2026-12-02/en/reel_catene.mp4
